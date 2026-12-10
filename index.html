@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unish &amp; Sonu — 365 Days Written in the Stars (11/12/2026)</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#0B0D17',
+              midnight: '#121629',
+              velvet: '#191E36',
+              champagne: '#F5D08A',
+              amberGlow: '#E2A857',
+              nebulaRose: '#E88D9C',
+              starlight: '#F8F5F0',
+              mist: '#A9B0C6'
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              script: ['"Great Vibes"', 'cursive'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Base Midnight Starlight Theme (Fallback CSS included so nothing ever renders blank) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #0B0D17;
+      color: #F8F5F0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Starfield Canvas */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(25, 30, 54, 0.72), rgba(18, 22, 41, 0.55));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 208, 138, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 208, 138, 0.5);
+      box-shadow: 0 28px 60px rgba(245, 208, 138, 0.12);
+    }
+
+    /* Gold Shimmer Text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3D1 0%, #F5D08A 45%, #E88D9C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lock Screen Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+    .shake-error {
+      animation: shake 0.4s ease-in-out;
+      border-color: #E88D9C !important;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    /* Vinyl Spinning Record */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 6s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid-frame {
+      background: #FAF6F0;
+      color: #191E36;
+      padding: 12px 12px 26px 12px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 25px 55px rgba(245, 208, 138, 0.22);
+      z-index: 20;
+    }
+
+    /* Perforated Coupon Ticket Edge */
+    .coupon-ticket {
+      position: relative;
+      background: linear-gradient(145deg, rgba(25, 30, 54, 0.78), rgba(11, 13, 23, 0.92));
+      border: 1px dashed rgba(245, 208, 138, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .coupon-ticket:hover {
+      transform: translateY(-4px);
+      border-color: #F5D08A;
+      box-shadow: 0 18px 40px rgba(245, 208, 138, 0.14);
+    }
+    .coupon-stamp {
+      transform: rotate(-11deg) scale(1);
+      animation: stampPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes stampPop {
+      0% { transform: rotate(-11deg) scale(2); opacity: 0; }
+      100% { transform: rotate(-11deg) scale(1); opacity: 1; }
+    }
+
+    /* Heartbeat Pulse Animation */
+    @keyframes heartPulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 141, 156, 0.65); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(232, 141, 156, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 141, 156, 0); }
+    }
+    .heartbeat-btn {
+      animation: heartPulseRing 2.2s infinite;
+    }
+
+    /* Floating Celebration Particles */
+    .star-particle {
+      position: fixed;
+      bottom: -25px;
+      pointer-events: none;
+      animation: floatStar 3.6s ease-out forwards;
+      z-index: 9999;
+    }
+    @keyframes floatStar {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-105vh) scale(1.3) rotate(180deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="selection:bg-champagne selection:text-obsidian">
+
+  <!-- Animated Twinkling Starfield Canvas -->
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- =====================================================================
+       BACKGROUND SONG PLAYER
+       Replace src="our-song.mp3" with your own MP3 file when hosting,
+       or click the upload icon on the vinyl player anytime.
+  ====================================================================== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="our-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Spinning Vinyl Music Player -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-3 glass-card px-4 py-2.5 rounded-full">
+    <button
+      id="music-toggle-btn"
+      onclick="toggleMusic()"
+      aria-label="Play or pause anniversary music"
+      class="w-10 h-10 rounded-full bg-gradient-to-tr from-obsidian via-velvet to-champagne/40 border border-champagne/60 flex items-center justify-center shadow-lg cursor-pointer vinyl-spin vinyl-paused"
+    >
+      <span class="w-3 h-3 rounded-full bg-champagne border border-obsidian"></span>
+    </button>
+
+    <div class="hidden sm:block text-left pr-1">
+      <p id="music-status-title" class="text-xs font-semibold text-starlight leading-tight">Starlight Serenade</p>
+      <p id="music-status-sub" class="text-[10px] text-champagne/80">Tap vinyl to play</p>
+    </div>
+
+    <label
+      for="custom-song-input"
+      title="Load your own MP3 song"
+      class="w-8 h-8 rounded-full bg-white/10 hover:bg-champagne/25 text-champagne flex items-center justify-center cursor-pointer transition text-xs"
+    >
+      ♫
+      <input type="file" id="custom-song-input" accept="audio/*" class="hidden" onchange="loadCustomSong(event)" />
+    </label>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 1: CELESTIAL LOCK SCREEN OVERLAY
+  ====================================================================== -->
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/92 backdrop-blur-xl px-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-champagne/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne/10 border border-champagne/30 text-champagne text-xs tracking-widest uppercase mb-5">
+          <span>✦</span> Private Constellation <span>✦</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-starlight mb-2">
+          For <span class="italic gold-gradient-text">Sonu</span>
+        </h1>
+        <p class="text-mist text-sm mb-7 leading-relaxed">
+          Unish created this midnight sky to celebrate 365 days of us. Enter our special date to unlock.
+        </p>
+
+        <form id="unlock-form" onsubmit="handleUnlock(event)" class="space-y-4">
+          <input
+            type="password"
+            id="password-input"
+            placeholder="Enter passcode (11122025)"
+            autocomplete="off"
+            class="w-full px-5 py-3.5 rounded-2xl bg-obsidian/80 border border-champagne/30 text-center text-starlight tracking-[0.25em] placeholder:tracking-normal placeholder:text-mist/50 focus:outline-none focus:border-champagne transition"
+          />
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-champagne via-amberGlow to-nebulaRose text-obsidian font-semibold tracking-wide shadow-lg hover:brightness-110 transition transform active:scale-95 cursor-pointer"
+          >
+            Unlock Our Universe ✦
+          </button>
+        </form>
+
+        <p id="lock-hint" class="text-xs text-mist/70 mt-4">
+          Hint: <span class="text-champagne font-medium">11122025</span> or <span class="text-champagne font-medium">sonu</span>
+        </p>
+        <p id="lock-error" class="text-xs text-nebulaRose mt-2 hidden">
+          Not quite, my love — try 11122025 ✨
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY GLASS NAVIGATION HEADER
+  ====================================================================== -->
+  <header class="sticky top-0 z-30 bg-obsidian/75 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-starlight flex items-center gap-2 shrink-0">
+        <span>Unish</span>
+        <span class="text-champagne italic">&amp;</span>
+        <span>Sonu</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-mist font-medium">
+        <a href="#counter" class="hover:text-champagne transition">Orbit</a>
+        <a href="#numbers" class="hover:text-champagne transition">Stats</a>
+        <a href="#scrapbook" class="hover:text-champagne transition">Vault</a>
+        <a href="#timeline" class="hover:text-champagne transition">Chapters</a>
+        <a href="#quiz" class="hover:text-champagne transition">Our Quiz</a>
+        <a href="#coupons" class="hover:text-champagne transition">Coupons</a>
+        <a href="#notes" class="hover:text-champagne transition">Notes</a>
+        <a href="#letter" class="hover:text-champagne transition">Letter</a>
+      </nav>
+
+      <div class="px-3.5 py-1.5 rounded-full bg-champagne/10 border border-champagne/30 text-champagne text-xs font-semibold tracking-widest shrink-0">
+        11 • 12 • 2026
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- =====================================================================
+         SECTION 2: EDITORIAL HERO & LIVE ORBIT COUNTER
+    ====================================================================== -->
+    <section class="pt-14 pb-24 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Typography -->
+          <div class="lg:col-span-7 text-center lg:text-left reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-champagne/25 text-champagne text-xs uppercase tracking-[0.25em] mb-6">
+              <span>✦</span> 1st Anniversary Celebration <span>✦</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] text-starlight mb-6">
+              365 Days of Loving You,
+              <span class="block italic gold-gradient-text mt-1">My Dearest Sonu.</span>
+            </h1>
+
+            <p class="text-mist text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+              One full orbit around the sun since our story began—and every single day with you has felt like the brightest star in my sky.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <a href="#scrapbook" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-champagne to-amberGlow text-obsidian font-semibold text-sm tracking-wide shadow-lg hover:brightness-110 transition">
+                Explore Our Vault ↓
+              </a>
+              <button onclick="launchStarlightBurst(24)" class="px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-champagne/35 text-champagne text-sm font-medium transition cursor-pointer">
+                Shower Stars ✨
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Feature Photo Frame -->
+          <div class="lg:col-span-5 reveal">
+            <div class="glass-card p-4 sm:p-5 rounded-[2rem] relative group">
+              <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-midnight">
+                <!-- REPLACE PHOTO HERE (HERO FEATURE PHOTO) -->
+                <img
+                  id="hero-photo"
+                  src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80"
+                  onerror="this.src='https://placehold.co/800x1000/191E36/F5D08A?text=Unish+%26+Sonu'"
+                  alt="Unish and Sonu"
+                  class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+
+                <!-- Live Photo Swap Button -->
+                <label
+                  for="hero-photo-upload"
+                  class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-obsidian/75 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-medium cursor-pointer transition backdrop-blur-md"
+                >
+                  📷 Swap Photo
+                  <input type="file" id="hero-photo-upload" accept="image/*" class="hidden" onchange="swapImage(event, 'hero-photo')" />
+                </label>
+
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-champagne">Forever &amp; Always</p>
+                    <p class="font-serif text-2xl italic text-starlight">Unish &amp; Sonu</p>
+                  </div>
+                  <span class="text-2xl">💫</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Orbit Relationship Timer -->
+        <div id="counter" class="mt-20 reveal">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.28em] text-champagne/90">Time Since Our Story Began • 11/12/2025</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-center">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div id="timer-days" class="font-serif text-4xl sm:text-5xl font-bold gold-gradient-text">365</div>
+              <div class="text-[11px] uppercase tracking-[0.22em] text-mist mt-2">Days</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div id="timer-hours" class="font-serif text-4xl sm:text-5xl font-bold text-starlight">00</div>
+              <div class="text-[11px] uppercase tracking-[0.22em] text-mist mt-2">Hours</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div id="timer-minutes" class="font-serif text-4xl sm:text-5xl font-bold text-starlight">00</div>
+              <div class="text-[11px] uppercase tracking-[0.22em] text-mist mt-2">Minutes</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div id="timer-seconds" class="font-serif text-4xl sm:text-5xl font-bold text-champagne">00</div>
+              <div class="text-[11px] uppercase tracking-[0.22em] text-mist mt-2">Seconds</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION A: "BY THE NUMBERS" — OUR FIRST YEAR IN STATS
+    ====================================================================== -->
+    <section id="numbers" class="py-20 px-5 border-t border-white/10 bg-midnight/35">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">Our First Orbit Measured</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            365 Days <span class="italic gold-gradient-text">By The Numbers</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Every second, every laugh, and every memory that made our first year unforgettable.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-6 text-center">
+            <div class="text-2xl mb-2">🗓️</div>
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-champagne stat-counter" data-target="365">365</div>
+            <p class="text-xs uppercase tracking-[0.18em] text-starlight font-semibold mt-2">Days of Loving You</p>
+            <p class="text-[11px] text-mist mt-1">And counting forever</p>
+          </div>
+
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-6 text-center">
+            <div class="text-2xl mb-2">⏰</div>
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-starlight stat-counter" data-target="8760">8,760</div>
+            <p class="text-xs uppercase tracking-[0.18em] text-starlight font-semibold mt-2">Hours Together</p>
+            <p class="text-[11px] text-mist mt-1">In heart &amp; mind</p>
+          </div>
+
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-6 text-center">
+            <div class="text-2xl mb-2">😂</div>
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-nebulaRose stat-counter" data-target="1000" data-suffix="+">1,000+</div>
+            <p class="text-xs uppercase tracking-[0.18em] text-starlight font-semibold mt-2">Inside Jokes</p>
+            <p class="text-[11px] text-mist mt-1">Only we understand</p>
+          </div>
+
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-6 text-center">
+            <div class="text-2xl mb-2">💖</div>
+            <div class="font-serif text-4xl sm:text-5xl font-bold text-champagne stat-counter" data-target="100" data-suffix="%">100%</div>
+            <p class="text-xs uppercase tracking-[0.18em] text-starlight font-semibold mt-2">My Favorite Person</p>
+            <p class="text-[11px] text-mist mt-1">Every single day</p>
+          </div>
+
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-6 text-center col-span-2 lg:col-span-1">
+            <div class="text-2xl mb-2">🌌</div>
+            <div class="font-serif text-4xl sm:text-5xl font-bold gold-gradient-text">∞</div>
+            <p class="text-xs uppercase tracking-[0.18em] text-starlight font-semibold mt-2">Future Memories</p>
+            <p class="text-[11px] text-mist mt-1">Just getting started</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3A: POLAROID MEMORY SNAPSHOTS GALLERY
+    ====================================================================== -->
+    <section id="polaroids" class="py-20 px-5 border-t border-white/10 bg-midnight/40">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">Captured Moments</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            Our Polaroid <span class="italic gold-gradient-text">Constellation</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Click the camera icon on any Polaroid to preview your favorite photos of us right away.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-center">
+          <!-- Polaroid 1 -->
+          <div class="reveal polaroid-frame -rotate-2 relative">
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-slate-200 mb-3">
+              <!-- REPLACE PHOTO HERE (POLAROID 1) -->
+              <img
+                id="pol-1"
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x600/191E36/F5D08A?text=First+Date'"
+                alt="First Date"
+                class="w-full h-full object-cover"
+              />
+              <label for="pol-up-1" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-obsidian/80 text-champagne flex items-center justify-center cursor-pointer text-xs hover:scale-110 transition">
+                📷
+                <input type="file" id="pol-up-1" accept="image/*" class="hidden" onchange="swapImage(event, 'pol-1')" />
+              </label>
+            </div>
+            <p class="font-serif italic text-lg font-semibold text-center text-obsidian">The Spark That Started It</p>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div class="reveal polaroid-frame rotate-2 relative">
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-slate-200 mb-3">
+              <!-- REPLACE PHOTO HERE (POLAROID 2) -->
+              <img
+                id="pol-2"
+                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x600/191E36/F5D08A?text=Endless+Laughs'"
+                alt="Endless Laughs"
+                class="w-full h-full object-cover"
+              />
+              <label for="pol-up-2" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-obsidian/80 text-champagne flex items-center justify-center cursor-pointer text-xs hover:scale-110 transition">
+                📷
+                <input type="file" id="pol-up-2" accept="image/*" class="hidden" onchange="swapImage(event, 'pol-2')" />
+              </label>
+            </div>
+            <p class="font-serif italic text-lg font-semibold text-center text-obsidian">My Favorite Smile</p>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="reveal polaroid-frame -rotate-1 relative">
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-slate-200 mb-3">
+              <!-- REPLACE PHOTO HERE (POLAROID 3) -->
+              <img
+                id="pol-3"
+                src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x600/191E36/F5D08A?text=Golden+Hour'"
+                alt="Golden Hour"
+                class="w-full h-full object-cover"
+              />
+              <label for="pol-up-3" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-obsidian/80 text-champagne flex items-center justify-center cursor-pointer text-xs hover:scale-110 transition">
+                📷
+                <input type="file" id="pol-up-3" accept="image/*" class="hidden" onchange="swapImage(event, 'pol-3')" />
+              </label>
+            </div>
+            <p class="font-serif italic text-lg font-semibold text-center text-obsidian">Golden Hour With You</p>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div class="reveal polaroid-frame rotate-3 relative">
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-slate-200 mb-3">
+              <!-- REPLACE PHOTO HERE (POLAROID 4) -->
+              <img
+                id="pol-4"
+                src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80"
+                onerror="this.src='https://placehold.co/600x600/191E36/F5D08A?text=365+Days'"
+                alt="365 Days"
+                class="w-full h-full object-cover"
+              />
+              <label for="pol-up-4" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-obsidian/80 text-champagne flex items-center justify-center cursor-pointer text-xs hover:scale-110 transition">
+                📷
+                <input type="file" id="pol-up-4" accept="image/*" class="hidden" onchange="swapImage(event, 'pol-4')" />
+              </label>
+            </div>
+            <p class="font-serif italic text-lg font-semibold text-center text-obsidian">11/12/2026 — One Year Strong</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION B: MEMORY SCRAPBOOK & PHOTO VAULT (BENTO GRID + LIGHTBOX)
+    ====================================================================== -->
+    <section id="scrapbook" class="py-24 px-5 border-t border-white/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">Curated Gallery</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            Memory Scrapbook &amp; <span class="italic gold-gradient-text">Photo Vault</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Tap any photo to open it full-screen, or use the <span class="text-champagne font-medium">Swap</span> button to load your favorite pictures of us.
+          </p>
+        </div>
+
+        <!-- Bento Masonry Grid (5 Swappable Photo Slots) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Vault Photo 1 (Wide Feature) -->
+          <div class="reveal lg:col-span-2 glass-card glass-card-hover rounded-3xl p-3.5 group">
+            <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-midnight">
+              <!-- REPLACE PHOTO HERE (VAULT 1) -->
+              <img
+                id="vault-1"
+                src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.src='https://placehold.co/1000x625/191E36/F5D08A?text=Our+Favorite+Adventure'"
+                alt="Our Favorite Adventure"
+                onclick="openLightbox('vault-1', 'Our Favorite Adventure', 'Every road leads somewhere better when I am beside you, Sonu.')"
+                class="w-full h-full object-cover cursor-zoom-in transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <label for="vault-up-1" class="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-semibold cursor-pointer transition">
+                📷 Swap
+                <input type="file" id="vault-up-1" accept="image/*" class="hidden" onchange="swapImage(event, 'vault-1')" />
+              </label>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Memory #01 • Golden Days</span>
+                <h3 class="font-serif text-2xl text-starlight font-semibold">Our Favorite Adventure</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vault Photo 2 -->
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-3.5 group">
+            <div class="relative aspect-[16/10] lg:aspect-[4/4.2] rounded-2xl overflow-hidden bg-midnight h-full">
+              <!-- REPLACE PHOTO HERE (VAULT 2) -->
+              <img
+                id="vault-2"
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/800x800/191E36/F5D08A?text=Coffee+%26+Laughs'"
+                alt="Coffee & Late Talks"
+                onclick="openLightbox('vault-2', 'Coffee & Late Talks', 'Hours felt like seconds whenever we talked.')"
+                class="w-full h-full object-cover cursor-zoom-in transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <label for="vault-up-2" class="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-semibold cursor-pointer transition">
+                📷 Swap
+                <input type="file" id="vault-up-2" accept="image/*" class="hidden" onchange="swapImage(event, 'vault-2')" />
+              </label>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-nebulaRose font-semibold">Memory #02 • Cozy Dates</span>
+                <h3 class="font-serif text-2xl text-starlight font-semibold">Coffee &amp; Late Talks</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vault Photo 3 -->
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-3.5 group">
+            <div class="relative aspect-[16/11] rounded-2xl overflow-hidden bg-midnight">
+              <!-- REPLACE PHOTO HERE (VAULT 3) -->
+              <img
+                id="vault-3"
+                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/800x600/191E36/F5D08A?text=Candid+Smiles'"
+                alt="Candid Smiles"
+                onclick="openLightbox('vault-3', 'Candid Smiles', 'My favorite kind of magic is seeing you happy.')"
+                class="w-full h-full object-cover cursor-zoom-in transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <label for="vault-up-3" class="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-semibold cursor-pointer transition">
+                📷 Swap
+                <input type="file" id="vault-up-3" accept="image/*" class="hidden" onchange="swapImage(event, 'vault-3')" />
+              </label>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Memory #03 • Pure Joy</span>
+                <h3 class="font-serif text-xl text-starlight font-semibold">Candid Smiles</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vault Photo 4 -->
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-3.5 group">
+            <div class="relative aspect-[16/11] rounded-2xl overflow-hidden bg-midnight">
+              <!-- REPLACE PHOTO HERE (VAULT 4) -->
+              <img
+                id="vault-4"
+                src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/800x600/191E36/F5D08A?text=Sunset+Walks'"
+                alt="Sunset Walks"
+                onclick="openLightbox('vault-4', 'Sunset Walks', 'Even quiet evenings feel like a celebration with you.')"
+                class="w-full h-full object-cover cursor-zoom-in transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <label for="vault-up-4" class="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-semibold cursor-pointer transition">
+                📷 Swap
+                <input type="file" id="vault-up-4" accept="image/*" class="hidden" onchange="swapImage(event, 'vault-4')" />
+              </label>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-nebulaRose font-semibold">Memory #04 • Evening Glow</span>
+                <h3 class="font-serif text-xl text-starlight font-semibold">Sunset Walks</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vault Photo 5 -->
+          <div class="reveal glass-card glass-card-hover rounded-3xl p-3.5 group">
+            <div class="relative aspect-[16/11] rounded-2xl overflow-hidden bg-midnight">
+              <!-- REPLACE PHOTO HERE (VAULT 5) -->
+              <img
+                id="vault-5"
+                src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/800x600/191E36/F5D08A?text=Unish+%26+Sonu'"
+                alt="Unish & Sonu Forever"
+                onclick="openLightbox('vault-5', 'Unish & Sonu Forever', '365 days down, a lifetime of memories still to capture.')"
+                class="w-full h-full object-cover cursor-zoom-in transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent pointer-events-none"></div>
+              <label for="vault-up-5" class="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-champagne border border-champagne/40 text-xs font-semibold cursor-pointer transition">
+                📷 Swap
+                <input type="file" id="vault-up-5" accept="image/*" class="hidden" onchange="swapImage(event, 'vault-5')" />
+              </label>
+              <div class="absolute bottom-4 left-5 right-5 pointer-events-none">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Memory #05 • 11/12/2026</span>
+                <h3 class="font-serif text-xl text-starlight font-semibold">Unish &amp; Sonu Forever</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3B: 6-CHAPTER GLASSMORPHISM MILESTONE TIMELINE
+    ====================================================================== -->
+    <section id="timeline" class="py-24 px-5 border-t border-white/10 bg-midnight/30">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-nebulaRose font-semibold">Our Journey</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            Six Chapters of <span class="italic gold-gradient-text">Year One</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Every chapter brought us closer, made us stronger, and gave me more reasons to adore you.
+          </p>
+        </div>
+
+        <div class="relative space-y-10">
+          <!-- Center Vertical Starlight Line on Desktop -->
+          <div class="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-champagne/40 to-transparent -translate-x-1/2"></div>
+
+          <!-- Chapter 1 -->
+          <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 md:text-right">
+              <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">Chapter I • The Beginning</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1 mb-2">Where Our Stars Aligned</h3>
+              <p class="text-mist text-sm leading-relaxed">
+                From our very first conversations, talking to you felt effortless—like finding a melody I had been waiting my whole life to hear.
+              </p>
+            </div>
+            <div class="glass-card rounded-3xl p-3">
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-midnight">
+                <!-- REPLACE PHOTO HERE (CHAPTER 1) -->
+                <img id="chap-1" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/800x500/191E36/F5D08A?text=Chapter+1'" alt="Chapter 1" class="w-full h-full object-cover" />
+                <label for="chap-up-1" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/75 text-champagne text-xs cursor-pointer border border-champagne/30">
+                  📷 Swap
+                  <input type="file" id="chap-up-1" accept="image/*" class="hidden" onchange="swapImage(event, 'chap-1')" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter 2 -->
+          <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="glass-card rounded-3xl p-3 order-2 md:order-1">
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-midnight">
+                <!-- REPLACE PHOTO HERE (CHAPTER 2) -->
+                <img id="chap-2" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/800x500/191E36/F5D08A?text=Chapter+2'" alt="Chapter 2" class="w-full h-full object-cover" />
+                <label for="chap-up-2" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/75 text-champagne text-xs cursor-pointer border border-champagne/30">
+                  📷 Swap
+                  <input type="file" id="chap-up-2" accept="image/*" class="hidden" onchange="swapImage(event, 'chap-2')" />
+                </label>
+              </div>
+            </div>
+            <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 order-1 md:order-2">
+              <span class="text-xs uppercase tracking-[0.2em] text-nebulaRose font-semibold">Chapter II • Official</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1 mb-2">Choosing Each Other</h3>
+              <p class="text-mist text-sm leading-relaxed">
+                The moment "you and me" officially became "us"—my favorite decision, and the start of my happiest year.
+              </p>
+            </div>
+          </div>
+
+          <!-- Chapter 3 -->
+          <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 md:text-right">
+              <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">Chapter III • Adventures</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1 mb-2">Every Place Better With You</h3>
+              <p class="text-mist text-sm leading-relaxed">
+                Whether exploring somewhere new or sharing our favorite food, anywhere becomes special the second you're beside me, Sonu.
+              </p>
+            </div>
+            <div class="glass-card rounded-3xl p-3">
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-midnight">
+                <!-- REPLACE PHOTO HERE (CHAPTER 3) -->
+                <img id="chap-3" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/800x500/191E36/F5D08A?text=Chapter+3'" alt="Chapter 3" class="w-full h-full object-cover" />
+                <label for="chap-up-3" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/75 text-champagne text-xs cursor-pointer border border-champagne/30">
+                  📷 Swap
+                  <input type="file" id="chap-up-3" accept="image/*" class="hidden" onchange="swapImage(event, 'chap-3')" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter 4 -->
+          <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="glass-card rounded-3xl p-3 order-2 md:order-1">
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-midnight">
+                <!-- REPLACE PHOTO HERE (CHAPTER 4) -->
+                <img id="chap-4" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/800x500/191E36/F5D08A?text=Chapter+4'" alt="Chapter 4" class="w-full h-full object-cover" />
+                <label for="chap-up-4" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/75 text-champagne text-xs cursor-pointer border border-champagne/30">
+                  📷 Swap
+                  <input type="file" id="chap-up-4" accept="image/*" class="hidden" onchange="swapImage(event, 'chap-4')" />
+                </label>
+              </div>
+            </div>
+            <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 order-1 md:order-2">
+              <span class="text-xs uppercase tracking-[0.2em] text-nebulaRose font-semibold">Chapter IV • 11/12/2026</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1 mb-2">365 Days &amp; Forever To Go</h3>
+              <p class="text-mist text-sm leading-relaxed">
+                Happy 1st Anniversary! Today we celebrate one full year—and toast to a lifetime of new horizons together.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION C: "HOW WELL DO YOU KNOW US?" INTERACTIVE COUPLE QUIZ
+    ====================================================================== -->
+    <section id="quiz" class="py-24 px-5 border-t border-white/10">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">Playful Challenge</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            How Well Do You <span class="italic gold-gradient-text">Know Us?</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Answer 5 quick questions about our first year to unlock your VIP Anniversary Date Voucher!
+          </p>
+        </div>
+
+        <div id="quiz-container" class="reveal glass-card rounded-[2rem] p-7 sm:p-11 relative overflow-hidden">
+          <!-- Progress Bar -->
+          <div class="flex items-center justify-between text-xs text-mist mb-3">
+            <span id="quiz-progress-label" class="uppercase tracking-widest text-champagne font-semibold">Question 1 of 5</span>
+            <span id="quiz-score-label" class="font-medium">Score: 0 / 5</span>
+          </div>
+          <div class="w-full h-1.5 bg-obsidian/80 rounded-full overflow-hidden mb-8">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-champagne to-nebulaRose transition-all duration-500" style="width: 20%"></div>
+          </div>
+
+          <!-- Active Question View -->
+          <div id="quiz-question-view">
+            <h3 id="quiz-question-text" class="font-serif text-2xl sm:text-3xl font-semibold text-starlight mb-6 leading-snug">
+              Loading question...
+            </h3>
+            <div id="quiz-options" class="space-y-3"></div>
+            <p id="quiz-feedback" class="mt-5 text-sm font-medium text-champagne min-h-[24px]"></p>
+          </div>
+
+          <!-- Unlockable VIP Date Voucher Result View -->
+          <div id="quiz-result-view" class="hidden text-center py-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-champagne/20 border border-champagne flex items-center justify-center text-3xl">
+              🏆
+            </div>
+            <p class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold">Quiz Complete!</p>
+            <h3 id="quiz-final-heading" class="font-serif text-3xl sm:text-4xl font-bold text-starlight mt-1 mb-3">
+              You Scored 5/5, Sonu!
+            </h3>
+            <p class="text-mist text-sm max-w-md mx-auto mb-8">
+              Because you know our story inside and out, you've officially unlocked your VIP 1st Anniversary Prize:
+            </p>
+
+            <!-- Golden VIP Voucher Card -->
+            <div class="max-w-md mx-auto rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-champagne/20 via-velvet to-nebulaRose/20 border-2 border-champagne shadow-[0_15px_45px_rgba(245,208,138,0.2)] text-left relative">
+              <div class="flex items-center justify-between border-b border-champagne/30 pb-3 mb-4">
+                <span class="text-[10px] uppercase tracking-[0.25em] text-champagne font-bold">VIP GOLDEN PASS</span>
+                <span class="text-xs text-starlight font-semibold">11/12/2026</span>
+              </div>
+              <h4 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text mb-2">
+                All-Expenses-Paid Dream Date
+              </h4>
+              <p class="text-xs sm:text-sm text-starlight/90 leading-relaxed mb-5">
+                Valid for one unforgettable dinner, dessert, late-night drive, and any activity Sonu chooses—zero limits!
+              </p>
+              <div class="flex items-center justify-between text-xs text-champagne">
+                <span>Issued by: Unish ✨</span>
+                <span class="px-2.5 py-1 rounded-full bg-champagne text-obsidian font-bold">UNLOCKED</span>
+              </div>
+            </div>
+
+            <button onclick="resetQuiz()" class="mt-7 text-xs uppercase tracking-widest text-mist hover:text-champagne underline cursor-pointer">
+              Play Quiz Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION D: "OUR LOVE COUPON BOOK" (REDEEMABLE VOUCHERS)
+    ====================================================================== -->
+    <section id="coupons" class="py-24 px-5 border-t border-white/10 bg-midnight/40">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-nebulaRose font-semibold">Special Privileges</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            Sonu's <span class="italic gold-gradient-text">Love Coupon Book</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Tap any voucher below to stamp it <span class="text-champagne font-semibold">REDEEMED ♥</span> whenever you want to claim it!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Coupon 1 -->
+          <div onclick="redeemCoupon(this)" class="reveal coupon-ticket rounded-3xl p-6 sm:p-8 cursor-pointer select-none overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">Voucher #01 • Anytime</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1">Midnight Momo &amp; Long Drive</h3>
+                <p class="text-mist text-sm mt-2 leading-relaxed">
+                  Redeemable for hot momos, your favorite playlist on full volume, and a scenic night drive with Unish.
+                </p>
+              </div>
+              <span class="text-3xl shrink-0">🥟</span>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-champagne/80">Valid: Unlimited Uses</span>
+              <span class="coupon-cta px-3.5 py-1.5 rounded-full bg-champagne/15 text-champagne font-semibold">Tap to Redeem</span>
+            </div>
+            <div class="coupon-stamp-overlay hidden absolute inset-0 bg-obsidian/70 backdrop-blur-[2px] flex items-center justify-center">
+              <div class="coupon-stamp px-6 py-2.5 rounded-xl border-4 border-nebulaRose text-nebulaRose font-serif text-3xl font-bold tracking-widest uppercase shadow-2xl">
+                REDEEMED ♥
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon 2 -->
+          <div onclick="redeemCoupon(this)" class="reveal coupon-ticket rounded-3xl p-6 sm:p-8 cursor-pointer select-none overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-nebulaRose font-semibold">Voucher #02 • Cozy Night</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1">Movie Night — Your Choice Only</h3>
+                <p class="text-mist text-sm mt-2 leading-relaxed">
+                  You pick the movie, the snacks, and the blankets. Zero complaints allowed from Unish!
+                </p>
+              </div>
+              <span class="text-3xl shrink-0">🎬</span>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-nebulaRose/90">Valid: Whenever You Say</span>
+              <span class="coupon-cta px-3.5 py-1.5 rounded-full bg-nebulaRose/15 text-nebulaRose font-semibold">Tap to Redeem</span>
+            </div>
+            <div class="coupon-stamp-overlay hidden absolute inset-0 bg-obsidian/70 backdrop-blur-[2px] flex items-center justify-center">
+              <div class="coupon-stamp px-6 py-2.5 rounded-xl border-4 border-champagne text-champagne font-serif text-3xl font-bold tracking-widest uppercase shadow-2xl">
+                REDEEMED ♥
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon 3 -->
+          <div onclick="redeemCoupon(this)" class="reveal coupon-ticket rounded-3xl p-6 sm:p-8 cursor-pointer select-none overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">Voucher #03 • Comfort Pass</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1">Unlimited Backrubs &amp; Cuddles</h3>
+                <p class="text-mist text-sm mt-2 leading-relaxed">
+                  Instant stress relief whenever you've had a long day—redeemable on demand with extra forehead kisses.
+                </p>
+              </div>
+              <span class="text-3xl shrink-0">🤍</span>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-champagne/80">Valid: 24/7 Priority</span>
+              <span class="coupon-cta px-3.5 py-1.5 rounded-full bg-champagne/15 text-champagne font-semibold">Tap to Redeem</span>
+            </div>
+            <div class="coupon-stamp-overlay hidden absolute inset-0 bg-obsidian/70 backdrop-blur-[2px] flex items-center justify-center">
+              <div class="coupon-stamp px-6 py-2.5 rounded-xl border-4 border-nebulaRose text-nebulaRose font-serif text-3xl font-bold tracking-widest uppercase shadow-2xl">
+                REDEEMED ♥
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon 4 -->
+          <div onclick="redeemCoupon(this)" class="reveal coupon-ticket rounded-3xl p-6 sm:p-8 cursor-pointer select-none overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-nebulaRose font-semibold">Voucher #04 • Royal Treatment</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-starlight mt-1">Surprise Dinner Anywhere You Pick</h3>
+                <p class="text-mist text-sm mt-2 leading-relaxed">
+                  Name any cafe, rooftop, or restaurant—we'll dress up and celebrate you like the queen you are.
+                </p>
+              </div>
+              <span class="text-3xl shrink-0">🕯️</span>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-nebulaRose/90">Valid: Anniversary Edition</span>
+              <span class="coupon-cta px-3.5 py-1.5 rounded-full bg-nebulaRose/15 text-nebulaRose font-semibold">Tap to Redeem</span>
+            </div>
+            <div class="coupon-stamp-overlay hidden absolute inset-0 bg-obsidian/70 backdrop-blur-[2px] flex items-center justify-center">
+              <div class="coupon-stamp px-6 py-2.5 rounded-xl border-4 border-champagne text-champagne font-serif text-3xl font-bold tracking-widest uppercase shadow-2xl">
+                REDEEMED ♥
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: CELESTIAL LOVE NOTES ("OPEN WHEN..." CARDS)
+    ====================================================================== -->
+    <section id="notes" class="py-24 px-5 border-t border-white/10 bg-midnight/30">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">Sealed in Starlight</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-2 mb-3">
+            Open When <span class="italic gold-gradient-text">Letters</span>
+          </h2>
+          <p class="text-mist text-sm sm:text-base">
+            Tap any sealed star card whenever you need words straight from Unish's heart.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button onclick="openStarNote(0)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">🌙</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mb-1">Star Note #01</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open when you miss me</h3>
+          </button>
+
+          <button onclick="openStarNote(1)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-nebulaRose/15 border border-nebulaRose/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">🕯️</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-nebulaRose mb-1">Star Note #02</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open after a tiring day</h3>
+          </button>
+
+          <button onclick="openStarNote(2)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">✨</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mb-1">Star Note #03</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open when you need a smile</h3>
+          </button>
+
+          <button onclick="openStarNote(3)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-nebulaRose/15 border border-nebulaRose/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">💫</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-nebulaRose mb-1">Star Note #04</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open when you doubt yourself</h3>
+          </button>
+
+          <button onclick="openStarNote(4)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">🌌</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mb-1">Star Note #05</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open late at night</h3>
+          </button>
+
+          <button onclick="openStarNote(5)" class="reveal glass-card glass-card-hover rounded-3xl p-7 text-left cursor-pointer group">
+            <div class="w-11 h-11 rounded-2xl bg-nebulaRose/15 border border-nebulaRose/30 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">🥂</div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-nebulaRose mb-1">Star Note #06</p>
+            <h3 class="font-serif text-2xl font-semibold text-starlight">Open on our 2nd Anniversary</h3>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: INTERACTIVE "REASONS I ADORE YOU" & YEAR 2 WISHLIST
+    ====================================================================== -->
+    <section id="reasons" class="py-24 px-5 border-t border-white/10">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+
+        <!-- Interactive Reasons Deck -->
+        <div class="reveal glass-card rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between text-center relative overflow-hidden">
+          <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-nebulaRose/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold">Infinite Deck</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-starlight mt-2">
+              Reasons I Adore <span class="italic text-nebulaRose">Sonu</span>
+            </h3>
+          </div>
+
+          <div class="my-10 px-3">
+            <p id="reason-number" class="text-xs uppercase tracking-widest text-champagne/80 mb-3">Reason #01</p>
+            <blockquote id="reason-quote" class="font-serif italic text-2xl sm:text-3xl text-starlight leading-snug">
+              "The way your eyes light up whenever you talk about the things you love."
+            </blockquote>
+          </div>
+
+          <button
+            onclick="nextReason()"
+            class="mx-auto px-7 py-3 rounded-full bg-champagne/15 hover:bg-champagne hover:text-obsidian border border-champagne/40 text-champagne text-sm font-semibold transition cursor-pointer"
+          >
+            Draw Another Reason ✦
+          </button>
+        </div>
+
+        <!-- Year Two Bucket List -->
+        <div class="reveal glass-card rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-nebulaRose font-semibold">Year Two Horizons</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-starlight mt-2 mb-6">
+              Our Year 2 <span class="italic gold-gradient-text">Wishes</span>
+            </h3>
+
+            <ul id="wishlist-items" class="space-y-3 text-sm text-starlight/90 mb-6">
+              <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <input type="checkbox" checked class="accent-champagne w-4 h-4 rounded cursor-pointer" />
+                <span>Celebrate our 1st Anniversary on 11/12/2026</span>
+              </li>
+              <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" />
+                <span>Take a spontaneous sunrise road trip together</span>
+              </li>
+              <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" />
+                <span>Stargaze away from city lights with hot chocolate</span>
+              </li>
+              <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" />
+                <span>Cook our favorite dinner from scratch together</span>
+              </li>
+            </ul>
+          </div>
+
+          <form onsubmit="addNewWish(event)" class="flex gap-2">
+            <input
+              type="text"
+              id="new-wish-input"
+              placeholder="Add a Year 2 wish, Sonu..."
+              class="flex-1 px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-sm text-starlight placeholder:text-mist/50 focus:outline-none focus:border-champagne"
+            />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-nebulaRose hover:brightness-110 text-obsidian font-semibold text-sm transition cursor-pointer">
+              Add
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION E & CLOSING: HANDWRITTEN-STYLE LOVE LETTER + WAX SEAL
+    ====================================================================== -->
+    <section id="letter" class="py-24 px-5 border-t border-white/10 bg-midnight/40">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="glass-card rounded-[2.5rem] p-8 sm:p-14 relative overflow-hidden border-champagne/35">
+          <!-- Top Gold Accent -->
+          <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-champagne to-transparent"></div>
+
+          <!-- Wax Seal Emblem -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+            <div>
+              <span class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">A Letter From My Heart</span>
+              <h2 class="font-serif text-3xl sm:text-5xl font-bold text-starlight mt-1">
+                Dearest <span class="italic gold-gradient-text">Sonu,</span>
+              </h2>
+            </div>
+
+            <!-- Golden Wax Seal -->
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-champagne via-amberGlow to-nebulaRose p-[2px] shadow-[0_0_25px_rgba(245,208,138,0.35)] shrink-0 self-start sm:self-auto">
+              <div class="w-full h-full rounded-full bg-obsidian/90 flex flex-col items-center justify-center text-champagne">
+                <span class="font-serif text-sm font-bold tracking-wider">U&amp;S</span>
+                <span class="text-[8px] tracking-widest uppercase">365</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Letter Body -->
+          <div class="space-y-5 text-starlight/90 text-base sm:text-lg leading-relaxed font-light">
+            <p>
+              Happy 1st Anniversary, my love. Looking back at the past 365 days, it still amazes me how naturally you became my favorite part of every single day.
+            </p>
+            <p>
+              Before you, I didn't know how peaceful love could feel. With you, even the simplest moments—a quick message, a shared laugh, a quiet walk—turn into memories I want to keep forever. Thank you for your patience, your warmth, your radiant smile, and for loving me the way you do.
+            </p>
+            <p>
+              As we celebrate <span class="text-champagne font-medium">11/12/2026</span>, I want you to know that I am endlessly proud of us. Year One was magic, and I cannot wait to walk beside you through every season, dream, and adventure that Year Two brings.
+            </p>
+          </div>
+
+          <!-- Handwritten Script Signature -->
+          <div class="mt-10 pt-7 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <p class="font-serif italic text-xl text-mist">Forever and always yours,</p>
+              <p class="font-script text-5xl sm:text-6xl gold-gradient-text mt-1">Unish</p>
+            </div>
+
+            <!-- Interactive Heartbeat Pulse Button -->
+            <div class="flex flex-col items-start sm:items-end gap-2">
+              <button
+                onclick="sendHeartbeatPulse()"
+                class="heartbeat-btn inline-flex items-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-nebulaRose via-champagne to-amberGlow text-obsidian font-semibold shadow-xl hover:brightness-110 transition transform active:scale-95 cursor-pointer"
+              >
+                <span>Send Unish a Heartbeat</span>
+                <span>💓</span>
+              </button>
+              <p id="celebration-toast" class="text-xs text-champagne opacity-0 transition-opacity duration-300">
+                Heartbeat received! Sending golden stars back to you, Sonu ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 py-8 px-5 text-center border-t border-white/10 bg-obsidian/80">
+    <p class="text-xs text-mist tracking-widest uppercase">
+      Unish &amp; Sonu • 365 Days Written in the Stars • 11/12/2026
+    </p>
+  </footer>
+
+  <!-- =====================================================================
+       FULL-SCREEN LIGHTBOX MODAL FOR MEMORY SCRAPBOOK PHOTOS
+  ====================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/92 backdrop-blur-xl p-4 sm:p-8" onclick="closeLightbox(event)">
+    <div class="max-w-4xl w-full glass-card rounded-3xl p-4 sm:p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" aria-label="Close photo viewer" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 hover:bg-champagne hover:text-obsidian text-starlight border border-white/15 flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+      <div class="rounded-2xl overflow-hidden bg-midnight max-h-[70vh] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Expanded memory" class="w-full h-full max-h-[70vh] object-contain" />
+      </div>
+      <div class="mt-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-bold text-starlight">Memory Title</h3>
+          <p id="lightbox-caption" class="text-sm text-mist mt-0.5">Memory caption</p>
+        </div>
+        <span class="text-xs uppercase tracking-widest text-champagne font-semibold shrink-0">Unish &amp; Sonu • 11/12/2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL FOR CELESTIAL LOVE NOTES
+  ====================================================================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 backdrop-blur-md px-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-8 sm:p-10 relative border-champagne/40">
+      <button onclick="closeStarNote()" aria-label="Close note" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-champagne hover:text-obsidian text-starlight flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+      <span id="modal-tag" class="text-xs uppercase tracking-[0.25em] text-champagne font-semibold">Star Note</span>
+      <h3 id="modal-title" class="font-serif text-3xl font-bold text-starlight mt-1 mb-5">Open when...</h3>
+      <p id="modal-body" class="text-starlight/90 text-sm sm:text-base leading-relaxed mb-6"></p>
+      <p class="font-serif italic text-lg text-champagne">— Forever yours, Unish</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE JAVASCRIPT (STARFIELD, MUSIC, TIMER, QUIZ, COUPONS, LIGHTBOX)
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. TWINKLING STARFIELD CANVAS
+    // -----------------------------------------------------------------------
+    const canvas = document.getElementById('starfield-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarfield() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.004,
+        gold: Math.random() > 0.72
+      }));
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold
+          ? `rgba(245, 208, 138, ${s.alpha})`
+          : `rgba(248, 245, 240, ${s.alpha * 0.85})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', resizeStarfield);
+    resizeStarfield();
+    animateStars();
+
+    // -----------------------------------------------------------------------
+    // 2. LOCK SCREEN UNLOCK LOGIC
+    // -----------------------------------------------------------------------
+    const VALID_PASSWORDS = ['11122025', '11/12/2025', '11122026', '11/12/2026', 'sonu', 'unish'];
+
+    function handleUnlock(e) {
+      e.preventDefault();
+      const input = document.getElementById('password-input');
+      const errorMsg = document.getElementById('lock-error');
+      const entered = input.value.trim().toLowerCase();
+
+      if (VALID_PASSWORDS.includes(entered)) {
+        errorMsg.classList.add('hidden');
+        document.getElementById('lock-screen').classList.add('unlocked');
+        launchStarlightBurst(30);
+        startMusicSafely();
+      } else {
+        errorMsg.classList.remove('hidden');
+        input.classList.remove('shake-error');
+        void input.offsetWidth;
+        input.classList.add('shake-error');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. LIVE RELATIONSHIP ORBIT COUNTER (11/12/2025 -> 11/12/2026+)
+    // -----------------------------------------------------------------------
+    const START_DATE = new Date('2025-11-12T00:00:00').getTime();
+
+    function updateOrbitTimer() {
+      const now = Date.now();
+      const diff = Math.max(0, now - START_DATE);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('timer-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('timer-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('timer-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateOrbitTimer, 1000);
+    updateOrbitTimer();
+
+    // -----------------------------------------------------------------------
+    // 4. SCROLL REVEAL OBSERVER & ANIMATED STAT COUNTERS
+    // -----------------------------------------------------------------------
+    function animateStatCounters() {
+      document.querySelectorAll('.stat-counter').forEach(counter => {
+        if (counter.dataset.animated) return;
+        counter.dataset.animated = 'true';
+        const target = parseInt(counter.dataset.target, 10);
+        const suffix = counter.dataset.suffix || '';
+        const duration = 1600;
+        const startTime = performance.now();
+
+        function updateCount(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(updateCount);
+        }
+        requestAnimationFrame(updateCount);
+      });
+    }
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          if (entry.target.closest('#numbers')) {
+            animateStatCounters();
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // -----------------------------------------------------------------------
+    // 5. LIVE PHOTO SWAP HELPER & FULL-SCREEN LIGHTBOX
+    // -----------------------------------------------------------------------
+    function swapImage(event, targetId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(targetId);
+        if (img) {
+          img.src = e.target.result;
+          launchStarlightBurst(10);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLightbox(imgId, title, caption) {
+      const sourceImg = document.getElementById(imgId);
+      if (!sourceImg) return;
+      document.getElementById('lightbox-img').src = sourceImg.src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5B. "HOW WELL DO YOU KNOW US?" INTERACTIVE COUPLE QUIZ
+    // -----------------------------------------------------------------------
+    const coupleQuizData = [
+      {
+        question: "What date marks our official 1st Anniversary celebration?",
+        options: ["11/12/2026", "14/02/2026", "01/01/2026", "25/12/2026"],
+        correct: 0,
+        note: "Spot on! 11/12/2026 — our golden milestone ✨"
+      },
+      {
+        question: "What is Unish's absolute favorite thing to see every single day?",
+        options: ["A sunny morning", "Sonu's smile & laugh", "A full battery", "Weekend traffic"],
+        correct: 1,
+        note: "Always your smile, Sonu! Nothing comes close 💖"
+      },
+      {
+        question: "What is our ultimate cozy date combo?",
+        options: ["Silent library study", "Hot momos, good music & a long drive", "Waiting in a long queue", "Doing taxes together"],
+        correct: 1,
+        note: "100% unbeatable combo! 🥟🎶"
+      },
+      {
+        question: "How long does Unish plan on loving Sonu?",
+        options: ["Just for Year 1", "Until the next full moon", "365 days and forever after", "Only on weekends"],
+        correct: 2,
+        note: "Forever and always—no expiration date ∞"
+      },
+      {
+        question: "Who is the luckiest guy in the universe?",
+        options: ["Unish (because he has Sonu)", "Someone else", "A random astronaut", "Nobody"],
+        correct: 0,
+        note: "Without a single doubt! 🏆"
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const item = coupleQuizData[currentQuizIdx];
+      quizAnswered = false;
+
+      document.getElementById('quiz-progress-label').textContent = `Question ${currentQuizIdx + 1} of ${coupleQuizData.length}`;
+      document.getElementById('quiz-score-label').textContent = `Score: ${quizScore} / ${coupleQuizData.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / coupleQuizData.length) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = item.question;
+      document.getElementById('quiz-feedback').textContent = '';
+
+      const optionsBox = document.getElementById('quiz-options');
+      optionsBox.innerHTML = '';
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-5 py-4 rounded-2xl bg-obsidian/70 hover:bg-champagne/15 border border-white/15 hover:border-champagne/50 text-starlight text-sm sm:text-base transition flex items-center justify-between cursor-pointer';
+        btn.innerHTML = `<span>${optText}</span><span class="text-xs text-mist">Select</span>`;
+        btn.onclick = () => selectQuizOption(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(selectedIdx, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = coupleQuizData[currentQuizIdx];
+      const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+
+      if (selectedIdx === item.correct) {
+        quizScore++;
+        btnEl.classList.add('border-champagne', 'bg-champagne/20');
+        btnEl.querySelector('span:last-child').textContent = '✓ Correct!';
+        btnEl.querySelector('span:last-child').className = 'text-xs text-champagne font-bold';
+        document.getElementById('quiz-feedback').textContent = item.note;
+        launchStarlightBurst(12);
+      } else {
+        btnEl.classList.add('border-nebulaRose', 'bg-nebulaRose/15');
+        btnEl.querySelector('span:last-child').textContent = 'Nice try!';
+        allBtns[item.correct].classList.add('border-champagne', 'bg-champagne/20');
+        document.getElementById('quiz-feedback').textContent = item.note;
+      }
+
+      document.getElementById('quiz-score-label').textContent = `Score: ${quizScore} / ${coupleQuizData.length}`;
+
+      setTimeout(() => {
+        currentQuizIdx++;
+        if (currentQuizIdx < coupleQuizData.length) {
+          renderQuizQuestion();
+        } else {
+          document.getElementById('quiz-question-view').classList.add('hidden');
+          document.getElementById('quiz-result-view').classList.remove('hidden');
+          document.getElementById('quiz-final-heading').textContent = `You Scored ${quizScore}/${coupleQuizData.length}, Sonu!`;
+          launchStarlightBurst(28);
+        }
+      }, 1350);
+    }
+
+    function resetQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quiz-result-view').classList.add('hidden');
+      document.getElementById('quiz-question-view').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    renderQuizQuestion();
+
+    // -----------------------------------------------------------------------
+    // 5C. REDEEMABLE LOVE COUPON BOOK
+    // -----------------------------------------------------------------------
+    function redeemCoupon(cardEl) {
+      const overlay = cardEl.querySelector('.coupon-stamp-overlay');
+      const isRedeemed = !overlay.classList.contains('hidden');
+      if (isRedeemed) {
+        overlay.classList.add('hidden');
+      } else {
+        overlay.classList.remove('hidden');
+        launchStarlightBurst(16);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CELESTIAL LOVE NOTES MODAL
+    // -----------------------------------------------------------------------
+    const starNotes = [
+      {
+        tag: "Star Note #01",
+        title: "Open when you miss me",
+        body: "Whenever we're apart, Sonu, look up at the same sky we share and remember that you are always in my thoughts. Distance is only temporary—my heart is always right beside yours."
+      },
+      {
+        tag: "Star Note #02",
+        title: "Open after a tiring day",
+        body: "Take a deep breath and let today's stress melt away. You work so hard and carry so much grace. Whenever you're ready, I'm here to listen, bring your favorite snacks, and hold you close."
+      },
+      {
+        tag: "Star Note #03",
+        title: "Open when you need a smile",
+        body: "Just a quick reminder that your laugh is my favorite sound in the entire universe, and there is nothing I love more than making you grin like you did on our very first dates."
+      },
+      {
+        tag: "Star Note #04",
+        title: "Open when you doubt yourself",
+        body: "You are stronger, kinder, and more capable than you ever give yourself credit for. Even on days you feel unsure, I believe in you completely—and I'll always be your biggest cheerleader."
+      },
+      {
+        tag: "Star Note #05",
+        title: "Open late at night",
+        body: "If the world feels quiet and your mind is racing tonight, close your eyes and picture us safe and happy together. Rest well, my love—tomorrow is another day we get to share."
+      },
+      {
+        tag: "Star Note #06",
+        title: "Open on our 2nd Anniversary",
+        body: "If you're reading this a year from now, thank you for another 365 days of magic, growth, and laughter. Loving you only gets sweeter with every passing year."
+      }
+    ];
+
+    function openStarNote(idx) {
+      const note = starNotes[idx];
+      document.getElementById('modal-tag').textContent = note.tag;
+      document.getElementById('modal-title').textContent = note.title;
+      document.getElementById('modal-body').textContent = note.body;
+      const modal = document.getElementById('note-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStarNote() {
+      const modal = document.getElementById('note-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. REASONS DECK & YEAR TWO WISHES
+    // -----------------------------------------------------------------------
+    const adoreReasons = [
+      "The way your eyes light up whenever you talk about the things you love.",
+      "How effortlessly you turn an ordinary day into my favorite memory.",
+      "Your kindness, patience, and the warmth you bring into my life every day.",
+      "The sound of your laugh—it instantly fixes any bad mood I'm in.",
+      "How safe, understood, and truly myself I feel whenever I'm with you, Sonu.",
+      "Every little inside joke that only the two of us understand."
+    ];
+    let reasonIdx = 0;
+
+    function nextReason() {
+      reasonIdx = (reasonIdx + 1) % adoreReasons.length;
+      document.getElementById('reason-number').textContent = `Reason #0${reasonIdx + 1}`;
+      document.getElementById('reason-quote').textContent = `"${adoreReasons[reasonIdx]}"`;
+    }
+
+    function addNewWish(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-wish-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.className = 'flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-champagne/30';
+      li.innerHTML = `<input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" /><span>${text}</span>`;
+      document.getElementById('wishlist-items').appendChild(li);
+      input.value = '';
+      launchStarlightBurst(10);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. BACKGROUND MUSIC (CUSTOM MP3 + BUILT-IN STARLIGHT MELODY FALLBACK)
+    // -----------------------------------------------------------------------
+    const bgMusic = document.getElementById('bg-music');
+    const vinylBtn = document.getElementById('music-toggle-btn');
+    const musicTitle = document.getElementById('music-status-title');
+    const musicSub = document.getElementById('music-status-sub');
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let hasCustomAudio = false;
+
+    function startBuiltInMelody() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const notes = [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 349.23, 440.00, 523.25, 659.25, 523.25, 440.00];
+      let step = 0;
+
+      synthInterval = setInterval(() => {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.45);
+        step++;
+      }, 720);
+    }
+
+    function stopBuiltInMelody() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function startMusicSafely() {
+      if (isPlaying) return;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        hasCustomAudio = true;
+        vinylBtn.classList.remove('vinyl-paused');
+        musicSub.textContent = 'Playing our song ♪';
+      }).catch(() => {
+        isPlaying = true;
+        vinylBtn.classList.remove('vinyl-paused');
+        musicSub.textContent = 'Starlight melody ♪';
+        startBuiltInMelody();
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        isPlaying = false;
+        bgMusic.pause();
+        stopBuiltInMelody();
+        vinylBtn.classList.add('vinyl-paused');
+        musicSub.textContent = 'Paused';
+      } else {
+        if (hasCustomAudio) {
+          bgMusic.play();
+          isPlaying = true;
+          vinylBtn.classList.remove('vinyl-paused');
+          musicSub.textContent = 'Playing our song ♪';
+        } else {
+          startMusicSafely();
+        }
+      }
+    }
+
+    function loadCustomSong(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      stopBuiltInMelody();
+      bgMusic.src = URL.createObjectURL(file);
+      bgMusic.play();
+      hasCustomAudio = true;
+      isPlaying = true;
+      vinylBtn.classList.remove('vinyl-paused');
+      musicTitle.textContent = file.name.replace(/\.[^/.]+$/, '').slice(0, 22);
+      musicSub.textContent = 'Playing custom song ♪';
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. STARLIGHT CELEBRATION BURST & HEARTBEAT PULSE
+    // -----------------------------------------------------------------------
+    function launchStarlightBurst(count = 22) {
+      const symbols = ['✨', '💛', '🌟', '💫', '💖'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'star-particle';
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = Math.random() * 100 + 'vw';
+          el.style.fontSize = (Math.random() * 16 + 16) + 'px';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3700);
+        }, i * 75);
+      }
+
+      const toast = document.getElementById('celebration-toast');
+      if (toast) {
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 4000);
+      }
+    }
+
+    function sendHeartbeatPulse() {
+      launchStarlightBurst(32);
+    }
+  </script>
+</body>
+</html>
