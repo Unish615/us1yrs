@@ -1073,7 +1073,7 @@
               </li>
               <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                 <input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" />
-                               <span>Take a spontaneous sunrise road trip together</span>
+                                              <span>Take a spontaneous sunrise road trip together</span>
               </li>
               <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                 <input type="checkbox" class="accent-champagne w-4 h-4 rounded cursor-pointer" />
@@ -1786,6 +1786,31 @@
     function sendHeartbeatPulse() {
       launchStarlightBurst(32);
     }
+
+    // -----------------------------------------------------------------------
+    // 10. PUBLIC PHOTO PATHS CONFIGURATION
+    // -----------------------------------------------------------------------
+    const publicPhotoPaths = {
+      'hero-photo': 'public-photos/hero.JPG',
+      'pol-1': 'public-photos/spark.JPG',
+      'pol-2': 'public-photos/smile.JPG',
+      'pol-3': 'public-photos/sunset.jpeg',
+      'pol-4': 'public-photos/hero.JPG',
+      'vault-1': 'public-photos/adventure.jpg',
+      'vault-2': 'public-photos/coffee.JPG',
+      'vault-3': 'public-photos/candid.jpeg',
+      'vault-4': 'public-photos/sunset.jpeg',
+      'vault-5': 'public-photos/hero.JPG',
+      'chap-1': 'public-photos/chapter-1.jpg',
+      'chap-2': 'public-photos/chapter-2.JPG',
+      'chap-3': 'public-photos/chapter-3.JPG',
+      'chap-4': 'public-photos/chapter-4.JPG'
+    };
+
+    Object.entries(publicPhotoPaths).forEach(([imageId, photoPath]) => {
+      const image = document.getElementById(imageId);
+      if (image) image.src = photoPath;
+    });
   </script>
 </body>
 </html>
